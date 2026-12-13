@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head><title>Budding Kissan</title></head>
+<body>
+  <h1>Budding Kissan - Produce Listings</h1>
+
+  <h3 id="form-title">Add a listing</h3>
+  <input id="farmer" placeholder="Farmer name">
+  <input id="product" placeholder="Product">
+  <input id="quantity" type="number" placeholder="Quantity (kg)">
+  <input id="price" type="number" step="0.01" placeholder="Price per kg">
+  <input id="country" placeholder="Country">
+  <button id="save-btn">Save</button>
+  <button id="cancel-btn" hidden>Cancel edit</button>
+  <p id="message"></p>
+
+  <h3>Search and sort</h3>
+  <input id="search" placeholder="Search product">
+  <select id="sort">
+    <option value="id">Newest first (id)</option>
+    <option value="product">Product</option>
+    <option value="quantity_kg">Quantity</option>
+    <option value="price_per_kg">Price</option>
+  </select>
+
+  <table border="1">
+    <thead><tr><th>ID</th><th>Farmer</th><th>Product</th><th>Kg</th><th>Price/kg</th><th>Country</th><th>Actions</th></tr></thead>
+    <tbody id="listing-body"></tbody>
+  </table>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
