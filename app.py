@@ -7,12 +7,10 @@ SORTABLE = ("id", "product", "quantity_kg", "price_per_kg")
 FX_URL = "https://api.frankfurter.dev/v1/latest"
 FX_BACKUP_URL = "https://open.er-api.com/v6/latest"
 
-
 def get_db(path):
     conn = sqlite3.connect(path)
     conn.row_factory = sqlite3.Row
     return conn
-
 
 def init_db(path):
     conn = get_db(path)
@@ -28,7 +26,6 @@ def init_db(path):
     )
     conn.commit()
     conn.close()
-
 
 def validate(data):
     for field in ("farmer", "product", "country"):
@@ -175,7 +172,6 @@ def create_app(db_path=DB_PATH):
         return jsonify({"currency": target, "rate": rate})
 
     return app
-
 
 if __name__ == "__main__":
     create_app().run(debug=True)
